@@ -2,7 +2,9 @@ import os
 from yt_dlp import YoutubeDL
 
 url = "https://www.youtube.com/"  # Exemplo de URL do YouTube
-pasta_destino = r"C:\Users\Fabricio\Desktop\downloads" # Certifique-se de que esta pasta exista ou crie-a antes de executar o script
+pasta_destino = r"C:\Users\Fabricio\Desktop\downloads" # Substitua pelo caminho onde deseja salvar os vídeos baixados
+
+caminho_ffmpeg = r"C:\Users\Fabricio\Documents\ffmpeg\ffmpeg.exe"  # Substitua pelo caminho correto do ffmpeg.exe no seu sistema
 
 # Configurações corrigidas
 ydl_opts = {
@@ -10,6 +12,7 @@ ydl_opts = {
     "outtmpl": os.path.join(pasta_destino, "%(title)s.%(ext)s"),
     "merge_output_format": "mp4",
     "noplaylist": True,  # Evita que tente baixar a playlist inteira, foca só no vídeo
+    "ffmpeg_location": caminho_ffmpeg,  # Especifica o caminho para o FFmpeg
 }
 
 try:
