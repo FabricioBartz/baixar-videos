@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>BaixaFácil | Downloader local</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="BaixaFácil início">
+        <span class="brand-mark">↓</span>
+        <span>Baixa<span>Fácil</span></span>
+      </a>
+      <div class="status-chip"><span class="status-dot"></span> local & privado</div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">Seu download, do seu jeito</p>
+        <h1>Coloque o vídeo<br><em>no lugar certo.</em></h1>
+        <p class="lede">Cole um link, escolha a qualidade e deixe o processamento acontecer no seu computador.</p>
+      </section>
+
+      <section class="workspace" aria-label="Configurar download">
+        <form id="download-form" class="download-form">
+          <div class="field field-url">
+            <label for="video-url">Link do vídeo</label>
+            <div class="input-wrap">
+              <span class="input-icon">↗</span>
+              <input id="video-url" name="url" type="url" placeholder="https://youtube.com/watch?v=..." autocomplete="url" required>
+              <button class="clear-button" id="clear-url" type="button" aria-label="Limpar link" hidden>×</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="folder">Pasta de destino</label>
+              <div class="input-wrap folder-wrap">
+                <span class="input-icon">⌂</span>
+                <input id="folder" name="folder" type="text" placeholder="Escolha onde salvar" readonly required>
+                <button class="browse-button" id="choose-folder" type="button">Escolher</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="quality">Qualidade</label>
+              <div class="select-wrap">
+                <select id="quality" name="quality">
+                  <option value="melhor">Melhor disponível</option>
+                  <option value="1080">1080p exato</option>
+                  <option value="720">720p exato</option>
+                  <option value="480">480p exato</option>
+                  <option value="360">360p exato</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button class="download-button" id="download-button" type="submit">
+            <span>Iniciar download</span><strong>↗</strong>
+          </button>
+        </form>
+
+        <aside class="activity-panel" aria-live="polite">
+          <div class="panel-heading">
+            <span>Atividade</span><span class="panel-line"></span><span id="activity-label">Aguardando</span>
+          </div>
+          <div class="activity-empty" id="activity-empty">
+            <div class="empty-icon">◌</div>
+            <p>Seu próximo arquivo<br><strong>aparece aqui.</strong></p>
+          </div>
+          <div class="activity-progress" id="activity-progress" hidden>
+            <div class="progress-meta"><strong id="progress-message">Preparando...</strong><span id="progress-percent">0%</span></div>
+            <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+            <div class="progress-details"><span id="progress-file">Processando vídeo</span><span id="progress-extra"></span></div>
+          </div>
+          <div class="activity-result" id="activity-result" hidden>
+            <div class="result-icon" id="result-icon">✓</div>
+            <div><strong id="result-title">Download concluído</strong><p id="result-detail"></p></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer><span>yt-dlp + FFmpeg</span><span>Processamento local. Seus links não saem daqui.</span></footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

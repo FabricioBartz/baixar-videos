@@ -40,22 +40,35 @@ caminho_ffmpeg = r"C:\Users\meu-computador\Documents\ffmpeg\bin\ffmpeg.exe" # Su
 url = "https://www.youtube.com/"  # Substitua pela URL do vídeo desejado
 ```
 
-5. Atualize a pasta de destino para onde o vídeo deve ser salvo:
+6. Atualize a pasta de destino para onde o vídeo deve ser salvo:
 
 ```python
 pasta_destino = r"C:\Users\meu-computador\Desktop\downloads" # Substitua pelo caminho do seu computador
 ```
 
-6. Execute o script:
+7. Execute o script:
 
 ```bash
 python baixar-videos.py
 ```
 
+## Interface local
+
+Para usar a interface no navegador, execute:
+
+```bash
+python servidor.py
+```
+
+Abra `http://127.0.0.1:8765`. Nela você pode colar a URL, escolher a pasta de destino e selecionar a qualidade. O botão de pasta abre o seletor nativo do Windows.
+
 ## O que o script faz
 
 - Usa `yt-dlp` para baixar o vídeo do YouTube.
-- Busca o melhor vídeo em 1080p e o melhor áudio disponível.
+- Usa o cliente Android VR do YouTube para disponibilizar streams separados de vídeo e áudio.
+- Ao escolher uma resolução específica, exige exatamente essa resolução; a opção `Melhor disponível` permite fallback.
+- Se o YouTube retornar `403` para os streams separados, tenta automaticamente um cliente alternativo para concluir o download.
+- A resolução final depende dos formatos que o YouTube disponibiliza para o vídeo e para o cliente utilizado; a interface informa a resolução efetivamente baixada.
 - Mescla o vídeo e o áudio em um arquivo `mp4` usando FFmpeg.
 - Não baixa playlists; baixa apenas o vídeo informado.
 
@@ -64,7 +77,8 @@ python baixar-videos.py
 - Certifique-se de que a pasta de destino exista antes de executar o script.
 - Se o vídeo não tiver versão em 1080p disponível, o `yt-dlp` tentará baixar a melhor alternativa.
 - Ajuste os caminhos e a URL conforme necessário.
-- O Deno precisa estar disponível no `PATH` do terminal para que o `yt-dlp` consiga encontrá-lo.
+- O script procura o Deno no `PATH`, em `DENO_PATH` e na instalação padrão do WinGet.
+- Depois de instalar o Deno, feche e abra o terminal ou o VS Code para atualizar o `PATH`.
 
 ## Solução de problemas
 
@@ -82,6 +96,26 @@ python baixar-videos.py
 ```
 
 O FFmpeg não corrige um erro `403`; ele é usado posteriormente para juntar o vídeo e o áudio.
+
+Se o erro `403` continuar, feche o navegador e informe qual navegador tem sua sessão do YouTube. Por exemplo, no Git Bash:
+
+```bash
+YTDLP_BROWSER="chrome:Profile 1" python baixar-videos.py
+```
+
+Valores aceitos incluem `chrome`, `firefox`, `edge` e `brave`. Para um perfil específico, acrescente `:Nome do perfil`, como `chrome:Profile 1`. O navegador precisa estar fechado para que o `yt-dlp` consiga copiar os cookies.
+
+Se o Chrome apresentar `Failed to decrypt with DPAPI`, use o Firefox:
+
+```bash
+YTDLP_BROWSER=firefox python baixar-videos.py
+```
+
+Outra opção é exportar os cookies do YouTube para um arquivo Netscape e informar o caminho:
+
+```bash
+YTDLP_COOKIES_FILE="C:/Users/meu-computador/Downloads/youtube-cookies.txt" python baixar-videos.py
+```
 
 ## Dependências
 
