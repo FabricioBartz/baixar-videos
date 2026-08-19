@@ -5,10 +5,13 @@ Este repositório contém um script Python simples para baixar vídeos do YouTub
 ## Como usar
 
 1. Verifique se você tem Python instalado.
+
+
+
 2. Instale a biblioteca `yt_dlp`:
 
 ```bash
-pip install yt_dlp
+python -m pip install yt-dlp
 ```
 
 3. Baixe o FFmpeg (https://github.com/BtbN/FFmpeg-Builds/releases/tag/latest) e atualize o caminho em `baixar-videos.py`:
