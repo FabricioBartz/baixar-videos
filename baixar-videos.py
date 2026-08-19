@@ -1,10 +1,10 @@
 import os
 from yt_dlp import YoutubeDL
 
-url = "https://www.youtube.com/"  # Exemplo de URL do YouTube
-pasta_destino = r"C:\Users\Fabricio\Desktop\downloads" # Substitua pelo caminho onde deseja salvar os vídeos baixados
+url = "https://www.youtube.com/watch?v=XcCW2Xjxy38"  # Exemplo de URL do YouTube
+pasta_destino = r"C:\Users\fabri\Desktop\downloads-videos" # Substitua pelo caminho onde deseja salvar os vídeos baixados
 
-caminho_ffmpeg = r"C:\Users\Fabricio\Documents\ffmpeg\ffmpeg.exe"  # Substitua pelo caminho correto do ffmpeg.exe no seu sistema
+caminho_ffmpeg = r"C:\Users\fabri\Documents\ffmpeg-master-latest-win64-gpl\bin\ffmpeg.exe"  # Substitua pelo caminho correto do ffmpeg.exe no seu sistema
 
 # Configurações corrigidas
 ydl_opts = {
