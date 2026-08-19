@@ -54,7 +54,11 @@ def criar_opcoes(pasta_destino, qualidade, progresso=None, cliente="android_vr")
         formato = "bestvideo[height<=1080]+bestaudio/best[height<=1080]/best"
     else:
         limite = int(qualidade)
-        formato = f"bestvideo[height={limite}]+bestaudio/best[height={limite}]"
+        formato = (
+            f"bestvideo[height<={limite}]+bestaudio/"
+            f"best[height<={limite}]/"
+            "bestvideo+bestaudio/best"
+        )
     opcoes = {
         "format": formato,
         "outtmpl": os.path.join(pasta_destino, "%(title)s.%(ext)s"),
@@ -62,9 +66,11 @@ def criar_opcoes(pasta_destino, qualidade, progresso=None, cliente="android_vr")
         "noplaylist": True,
         "ffmpeg_location": localizar_ffmpeg(),
         "js_runtimes": {"deno": {"path": deno}},
-        "extractor_args": {"youtube": {"player_client": [cliente]}},
         "progress_hooks": [progresso] if progresso else [],
     }
+
+    if cliente:
+        opcoes["extractor_args"] = {"youtube": {"player_client": [cliente]}}
 
     cookies_file = os.getenv("YTDLP_COOKIES_FILE")
     browser = os.getenv("YTDLP_BROWSER")
@@ -87,7 +93,7 @@ def baixar_video(url, pasta_destino, qualidade="melhor", progresso=None):
             raise
 
         with YoutubeDL(
-            criar_opcoes(str(destino), qualidade, progresso, cliente="android")
+            criar_opcoes(str(destino), qualidade, progresso, cliente="tv")
         ) as ydl:
             return ydl.extract_info(url, download=True)
 
